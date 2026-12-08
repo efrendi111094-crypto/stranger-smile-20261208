@@ -35,6 +35,12 @@ def main() -> int:
     if text.count(".") + text.count("!") + text.count("?") < 1:
         print("error: entry does not read as a sentence", file=sys.stderr)
         return 1
+    if "\n" in text or "\r" in text:
+        print("error: entry must be a single line", file=sys.stderr)
+        return 1
+    if "  " in text:
+        print("error: entry has double spaces", file=sys.stderr)
+        return 1
     out = Path(os.environ.get("ENTRY_OUTPUT", "/output/entry.txt"))
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(text, encoding="utf-8")
